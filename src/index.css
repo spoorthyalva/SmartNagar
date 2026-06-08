@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sora: "Sora", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+
+  --color-civic-50: #f0f9ff;
+  --color-civic-100: #e0f2fe;
+  --color-civic-200: #bae6fd;
+  --color-civic-300: #7dd3fc;
+  --color-civic-400: #38bdf8;
+  --color-civic-500: #0ea5e9;
+  --color-civic-600: #0284c7;
+  --color-civic-700: #0369a1;
+  --color-civic-800: #1e3a5f;
+  --color-civic-900: #0f2744;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-glass: rgba(255, 255, 255, 0.72);
+  --color-glass-border: rgba(255, 255, 255, 0.35);
+}
+
+@layer base {
+  * {
+    @apply border-civic-200/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-civic-50 via-white to-teal-50/30 text-civic-900 antialiased;
+    font-family: var(--font-manrope);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sora);
+  }
+}
+
+@layer utilities {
+  .font-sora {
+    font-family: var(--font-sora);
+  }
+
+  .font-manrope {
+    font-family: var(--font-manrope);
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/40 bg-white/70 shadow-xl shadow-civic-800/5 backdrop-blur-xl;
+  }
+
+  .glass-card-dark {
+    @apply rounded-2xl border border-white/10 bg-civic-800/80 shadow-xl backdrop-blur-xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-civic-700 via-teal-600 to-civic-500 bg-clip-text text-transparent;
+  }
+
+  .civic-gradient-bg {
+    @apply bg-gradient-to-br from-civic-800 via-civic-700 to-teal-600;
+  }
+
+  .urgency-low {
+    @apply bg-emerald-100 text-emerald-700 border-emerald-200;
+  }
+
+  .urgency-medium {
+    @apply bg-amber-100 text-amber-700 border-amber-200;
+  }
+
+  .urgency-high {
+    @apply bg-orange-100 text-orange-700 border-orange-200;
+  }
+
+  .urgency-critical {
+    @apply bg-red-100 text-red-700 border-red-200;
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-manrope);
+  border-radius: 1rem;
+  z-index: 0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+}
+
+/* Before/After slider */
+.before-after-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  user-select: none;
+}
+
+.before-after-slider img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.before-after-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: white;
+  cursor: ew-resize;
+  z-index: 10;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.before-after-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
